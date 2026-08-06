@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | EcoBin</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">&#127795;</span>
+        EcoBin
+      </a>
+      <div>
+        <h2>One login for citizens, crews, and the city.</h2>
+        <p>Monitor bins, optimize routes, segregate waste, and earn recycling rewards &mdash; all in one place.</p>
+        <div class="quotes">
+          <div class="quote"><span class="chip-dot"></span> Live fill-level alerts from 4,200+ smart bins</div>
+          <div class="quote"><span class="chip-dot"></span> Dynamic routes cut fuel use by up to 38%</div>
+          <div class="quote"><span class="chip-dot"></span> 12,000+ citizens earning recycling points</div>
+        </div>
+      </div>
+      <div class="foot">&copy; 2026 EcoBin &middot; Smart Waste Management Platform</div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <h1 id="authTitle">Welcome back</h1>
+        <p id="authSub">Sign in to your EcoBin account.</p>
+
+        <div id="alertBox" class="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Your password" autocomplete="current-password">
+          </div>
+          <div class="form-row">
+            <label><input type="checkbox" id="remember" checked> Remember me</label>
+            <a href="#" onclick="return false" style="color:var(--muted)">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign in</button>
+        </form>
+
+        <form id="registerForm" style="display:none" novalidate>
+          <div class="field">
+            <label>I am a</label>
+            <div class="role-picker" id="rolePicker">
+              <button type="button" class="role-opt active" data-role="Citizen"><span class="ico">&#128110;</span>Citizen</button>
+              <button type="button" class="role-opt" data-role="Crew"><span class="ico">&#128662;</span>Crew</button>
+              <button type="button" class="role-opt" data-role="Authority"><span class="ico">&#127959;</span>Authority</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rName">Full name</label>
+            <input type="text" id="rName" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="rEmail">Email</label>
+            <input type="email" id="rEmail" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="rPassword">Password</label>
+            <input type="password" id="rPassword" placeholder="At least 6 characters" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="regBtn">Create account</button>
+        </form>
+
+        <div class="divider">or</div>
+        <button class="btn btn-ghost btn-block" id="demoBtn">&#128273; Continue with demo account</button>
+
+        <div class="auth-alt">
+          <span id="authAltText">New to EcoBin?</span>
+          <a href="#" id="toggleAuth">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | EcoBin</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo">&#127795;</span>
+        EcoBin
+      </div>
+      <nav class="side-nav" id="sideNav">
+        <div class="nav-group">Operations</div>
+        <button class="nav-item active" data-page="overview"><span class="n-ico">&#128202;</span> Overview</button>
+        <button class="nav-item" data-page="bins"><span class="n-ico">&#128296;</span> Bin Monitoring</button>
+        <button class="nav-item" data-page="routes"><span class="n-ico">&#128662;</span> Collection Routes</button>
+        <div class="nav-group">Citizens</div>
+        <button class="nav-item" data-page="segregate"><span class="n-ico">&#127981;</span> Segregation &amp; AI</button>
+        <button class="nav-item" data-page="complaints"><span class="n-ico">&#128172;</span> Complaints <span class="badge" id="complaintBadge">3</span></button>
+        <button class="nav-item" data-page="rewards"><span class="n-ico">&#127941;</span> Recycling Rewards</button>
+        <div class="nav-group">Insights</div>
+        <button class="nav-item" data-page="analytics"><span class="n-ico">&#128200;</span> Analytics</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="sideUser" style="font-weight:700"></div>
+        <div id="sideRole"></div>
+        <button class="logout-btn" id="logoutBtn">&#128682; Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+          <div class="sub" id="pageSub">Welcome back! Here's what's happening today.</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="Notifications">&#128276;<span class="dot"></span></button>
+          <div class="user-chip">
+            <div class="avatar" id="userAvatar">U</div>
+            <div>
+              <div class="u-name" id="userName">User</div>
+              <div class="u-role" id="userRole">Citizen</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- ==================== OVERVIEW ==================== -->
+        <section class="page active" id="page-overview">
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-ico green">&#128296;</div>
+              <div>
+                <div class="s-label">Bins online</div>
+                <div class="s-value">4,213 <span style="font-size:14px;color:var(--muted)">/ 4,300</span></div>
+                <div class="s-delta up">&#8593; 42 added this week</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ico amber">&#9888;</div>
+              <div>
+                <div class="s-label">Bins needing service</div>
+                <div class="s-value">37</div>
+                <div class="s-delta down">&#8595; 12 from yesterday</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ico red">&#128173;</div>
+              <div>
+                <div class="s-label">Open complaints</div>
+                <div class="s-value">23</div>
+                <div class="s-delta flat">Avg. resolution 4.2 hrs</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ico blue">&#127941;</div>
+              <div>
+                <div class="s-label">Points issued today</div>
+                <div class="s-value">18.6k</div>
+                <div class="s-delta up">&#8593; 9% vs last week</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>Weekly collections vs overflow alerts</h3>
+                <span class="tag green">Last 7 days</span>
+              </div>
+              <div class="col-bars" id="overviewBars"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Fill level distribution</h3></div>
+              <div class="donut-wrap">
+                <div class="donut" style="background:conic-gradient(#1b9d68 0 40%, #3ec086 40% 72%, #f5a623 72% 88%, #e0534b 88% 100%)">
+                  <div class="center"><b>88%</b><span>below 80%</span></div>
+                </div>
+                <div class="legend">
+                  <div class="legend-item"><span class="swatch" style="background:#1b9d68"></span> Low (&lt;40%) <b>40%</b></div>
+                  <div class="legend-item"><span class="swatch" style="background:#3ec086"></span> Mid (40-70%) <b>32%</b></div>
+                  <div class="legend-item"><span class="swatch" style="background:#f5a623"></span> High (70-90%) <b>16%</b></div>
+                  <div class="legend-item"><span class="swatch" style="background:#e0534b"></span> Critical (&gt;90%) <b>12%</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-eq">
+            <div class="card">
+              <div class="card-head">
+                <h3>Bins at risk of overflow</h3>
+                <span class="tag red" id="riskTag">12 critical</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Bin</th><th>Location</th><th>Fill</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="riskTable"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Today's optimized route</h3><span class="tag blue">Auto-generated</span></div>
+              <div class="route-list" id="miniRoute"></div>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:14px">Stops selected dynamically from live fill data. 38% less distance than fixed weekly routes.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== BIN MONITORING ==================== -->
+        <section class="page" id="page-bins">
+          <div class="page-head">
+            <div>
+              <h2>Smart bin monitoring</h2>
+              <p>Live fill levels across all zones. Bins above 90% trigger automatic alerts.</p>
+            </div>
+            <div class="field" style="margin:0;min-width:220px">
+              <select id="zoneFilter">
+                <option value="all">All zones</option>
+                <option value="Zone 1">Zone 1 &mdash; North Market</option>
+                <option value="Zone 2">Zone 2 &mdash; Old Town</option>
+                <option value="Zone 3">Zone 3 &mdash; Riverside</option>
+                <option value="Zone 4">Zone 4 &mdash; Tech Park</option>
+              </select>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-ico green">&#9989;</div><div><div class="s-label">Healthy</div><div class="s-value" id="binHealthy">0</div></div></div>
+            <div class="stat-card"><div class="stat-ico amber">&#9888;</div><div><div class="s-label">Approaching full</div><div class="s-value" id="binWarn">0</div></div></div>
+            <div class="stat-card"><div class="stat-ico red">&#10060;</div><div><div class="s-label">Critical</div><div class="s-value" id="binCrit">0</div></div></div>
+            <div class="stat-card"><div class="stat-ico blue">&#128225;</div><div><div class="s-label">Offline</div><div class="s-value" id="binOffline">0</div></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Live map of bins <span style="font-size:12px;color:var(--muted)">(stylized zone grid)</span></h3><span class="tag green" id="livePulse">&#9679; Live</span></div>
+            <div class="bin-map" id="binMap"></div>
+          </div>
+        </section>
+
+        <!-- ==================== ROUTES ==================== -->
+        <section class="page" id="page-routes">
+          <div class="page-head">
+            <div>
+              <h2>Collection route optimization</h2>
+              <p>Routes are rebuilt each morning from live bin data &mdash; no more empty stops.</p>
+            </div>
+            <button class="btn btn-ghost" id="genRouteBtn">&#128260; Regenerate route</button>
+          </div>
+          <div class="savings">
+            <div class="save-card"><b>38%</b><span>less distance vs fixed routes</span></div>
+            <div class="save-card"><b>₹1.2L</b><span>fuel saved per month</span></div>
+            <div class="save-card"><b>42 min</b><span>avg. time saved per crew</span></div>
+          </div>
+          <div class="grid grid-eq">
+            <div class="card">
+              <div class="card-head"><h3>Route A &mdash; Truck 07</h3><span class="tag blue" id="routeStats"></span></div>
+              <div class="route-list" id="routeList"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Why this order?</h3></div>
+              <div class="route-list">
+                <div class="route-item"><div class="r-order">A</div><div><div class="r-name">Priority-first</div><div class="r-meta">Critical bins (&gt;90%) are served first to prevent overflow.</div></div></div>
+                <div class="route-item"><div class="r-order">B</div><div><div class="r-name">Clustered stops</div><div class="r-meta">Nearby bins grouped to cut travel between stops.</div></div></div>
+                <div class="route-item"><div class="r-order">C</div><div><div class="r-name">Time windows</div><div class="r-meta">Starts at the depot and ends at the processing plant.</div></div></div>
+              </div>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:14px">Algorithm: nearest-neighbour with bin priority weights, O(n&middot;log n). New route computed whenever fill data changes by &gt;5%.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SEGREGATION ==================== -->
+        <section class="page" id="page-segregate">
+          <div class="page-head">
+            <div>
+              <h2>Waste segregation &amp; AI classification</h2>
+              <p>Learn to sort waste correctly or let the AI classifier do it for you.</p>
+            </div>
+          </div>
+          <div class="seg-grid">
+            <div class="seg-card bio"><div class="ico">&#127793;</div><h4>Wet / Biodegradable</h4><p>Composts naturally in weeks.</p><div class="examples">Food scraps &middot; fruit peels &middot; leaves &middot; tea leaves</div></div>
+            <div class="seg-card recy"><div class="ico">&#127795;</div><h4>Dry / Recyclable</h4><p>Clean items that can be reprocessed.</p><div class="examples">Paper &middot; plastic &middot; glass &middot; metal &middot; cardboard</div></div>
+            <div class="seg-card haz"><div class="ico">&#9888;</div><h4>Hazardous</h4><p>Requires special handling.</p><div class="examples">Batteries &middot; e-waste &middot; bulbs &middot; chemicals</div></div>
+            <div class="seg-card rej"><div class="ico">&#128465;</div><h4>Reject</h4><p>Cannot be reused or recycled.</p><div class="examples">Dirty tissue &middot; broken glass &middot; diapers</div></div>
+          </div>
+          <div class="grid grid-eq">
+            <div class="card">
+              <div class="card-head"><h3>AI waste classifier <span style="font-size:12px;color:var(--muted)">(bonus feature)</span></h3><span class="tag green">CNN model &middot; 94%</span></div>
+              <div class="ai-upload" id="aiUpload">
+                <div class="ico">&#128444;</div>
+                <p><b>Drop a waste photo or tap to upload</b><br><span style="color:var(--muted);font-size:12.5px">Demo simulates the model output &mdash; try one of the buttons below</span></p>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+                <button class="btn btn-ghost" data-sample="banana">&#127820; Banana peel</button>
+                <button class="btn btn-ghost" data-sample="bottle">&#129525; Plastic bottle</button>
+                <button class="btn btn-ghost" data-sample="battery">&#128267; Battery</button>
+              </div>
+              <div class="ai-result" id="aiResult">
+                <div class="ico" id="aiIco">&#127793;</div>
+                <div><b id="aiTitle">Wet / Biodegradable</b><span id="aiDesc">Confidence 97% &middot; Put in the green bin &mdash; it will be composted.</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Segregation health by zone</h3></div>
+              <div class="hbars" id="segBars"></div>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:14px">Share of waste sorted correctly at source. Zones below 80% get targeted awareness drives.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== COMPLAINTS ==================== -->
+        <section class="page" id="page-complaints">
+          <div class="page-head">
+            <div>
+              <h2>Citizen complaint management</h2>
+              <p>Report overflowing bins or illegal dumping &mdash; nearest crew is dispatched automatically.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Report an issue</h3><span class="tag amber">Avg. response 4.2 hrs</span></div>
+            <form id="complaintForm" class="complaint-form">
+              <div class="field">
+                <label for="cType">Issue type</label>
+                <select id="cType">
+                  <option>Overflowing bin</option>
+                  <option>Illegal dumping</option>
+                  <option>Missed collection</option>
+                  <option>Litter / spillage</option>
+                  <option>Damaged bin</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cLocation">Location / area</label>
+                <input type="text" id="cLocation" placeholder="e.g. Near Gate 3, Tech Park">
+              </div>
+              <div class="field full">
+                <label for="cDesc">Description</label>
+                <textarea id="cDesc" rows="3" placeholder="Describe what you see..."></textarea>
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-primary">&#128228; Submit complaint</button>
+              </div>
+            </form>
+          </div>
+          <div class="card" style="margin-top:18px">
+            <div class="card-head"><h3>Recent complaints</h3><span class="tag gray" id="compCount"></span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Type</th><th>Location</th><th>Reported</th><th>Status</th><th>Crew</th></tr></thead>
+                <tbody id="complaintTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== REWARDS ==================== -->
+        <section class="page" id="page-rewards">
+          <div class="page-head">
+            <div>
+              <h2>Recycling reward program</h2>
+              <p>Segregate right, recycle often, and earn points that pay off.</p>
+            </div>
+          </div>
+          <div class="grid grid-eq">
+            <div>
+              <div class="reward-card">
+                <h3>Your EcoBin wallet</h3>
+                <div class="pts"><span id="userPts">1,250</span> <span>points</span></div>
+                <p>Equivalent to <b>&#8377;250</b> in city benefits &middot; Tier: <b>Green Champion</b></p>
+              </div>
+              <div class="card" style="margin-top:18px">
+                <div class="card-head"><h3>How to earn</h3></div>
+                <div class="route-list">
+                  <div class="route-item"><div class="r-order">+5</div><div><div class="r-name">Correct segregation</div><div class="r-meta">Each bin dropped at a monitored station</div></div></div>
+                  <div class="route-item"><div class="r-order">+20</div><div><div class="r-name">Verified recycling drop</div><div class="r-meta">Confirmed by collection crew scan</div></div></div>
+                  <div class="route-item"><div class="r-order">+50</div><div><div class="r-name">Refer a neighbor</div><div class="r-meta">When they complete their first drop</div></div></div>
+                  <div class="route-item"><div class="r-order">+100</div><div><div class="r-name">Monthly streak</div><div class="r-meta">Recycle every week for a month</div></div></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-head"><h3>Redeem your points</h3><span class="tag blue">Marketplace</span></div>
+                <div class="perk-grid" style="grid-template-columns:1fr;margin-top:0">
+                  <div class="perk"><div class="ico">&#127968;</div><div><b>Property tax discount</b><span>Apply to annual municipal taxes</span></div><div class="cost">500 pts</div></div>
+                  <div class="perk"><div class="ico">&#128717;</div><div><b>Electricity bill credit</b><span>&#8377;100 off your power bill</span></div><div class="cost">1,000 pts</div></div>
+                  <div class="perk"><div class="ico">&#127869;</div><div><b>Market vouchers</b><span>Local farmer's market coupon</span></div><div class="cost">300 pts</div></div>
+                  <div class="perk"><div class="ico">&#127890;</div><div><b>Municipal event passes</b><span>Free entry to city events</span></div><div class="cost">400 pts</div></div>
+                  <div class="perk"><div class="ico">&#127793;</div><div><b>Plant a tree</b><span>City plants a tree in your name</span></div><div class="cost">150 pts</div></div>
+                </div>
+                <p style="font-size:12.5px;color:var(--muted);margin-top:14px">Redemptions are validated against your verified recycling activity to prevent gaming.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== ANALYTICS ==================== -->
+        <section class="page" id="page-analytics">
+          <div class="page-head">
+            <div>
+              <h2>Analytics &amp; reporting</h2>
+              <p>Actionable insights for municipal decision makers.</p>
+            </div>
+            <div class="btn btn-ghost" id="exportBtn">&#11015; Export report (CSV)</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-ico green">&#128200;</div><div><div class="s-label">Recycling rate</div><div class="s-value">61%</div><div class="s-delta up">&#8593; 7% vs last quarter</div></div></div>
+            <div class="stat-card"><div class="stat-ico blue">&#127937;</div><div><div class="s-label">Avg. per-household waste</div><div class="s-value">0.9 kg</div><div class="s-delta down">&#8595; daily per person</div></div></div>
+            <div class="stat-card"><div class="stat-ico amber">&#128176;</div><div><div class="s-label">Collection cost / ton</div><div class="s-value">&#8377;1,850</div><div class="s-delta down">&#8595; 21% YoY</div></div></div>
+            <div class="stat-card"><div class="stat-ico red">&#128196;</div><div><div class="s-label">Complaints per 1k people</div><div class="s-value">3.1</div><div class="s-delta down">&#8595; 18% YoY</div></div></div>
+          </div>
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-head"><h3>Waste composition</h3><span class="tag green">Current month</span></div>
+              <div class="hbars" id="compBars"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Collection cost trend</h3><span class="tag blue">12 months</span></div>
+              <div class="chart-line" id="costChart"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <nav class="mobile-nav" id="mobileNav"></nav>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
